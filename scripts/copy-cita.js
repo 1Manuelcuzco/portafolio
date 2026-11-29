@@ -10,4 +10,5 @@ if (!fs.existsSync(path.join(root, 'build', 'index.html'))) {
 }
 fs.mkdirSync(destination, { recursive: true })
 fs.cpSync(source, destination, { recursive: true })
-console.log('Invitación v1.0.0 preparada en /portafolio/cita/.')
+const version = fs.readFileSync(path.join(root, 'projects', 'cita-bonita', 'VERSION'), 'utf8').trim()
+console.log(`Invitación v${version} preparada en /portafolio/cita/.`)

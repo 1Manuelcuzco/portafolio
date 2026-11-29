@@ -22,7 +22,7 @@ El historial se actualiza durante el recorrido. Los reintentos se deduplican por
 5. Comprobar el receptor con datos de prueba, verificar los tres tipos de archivos en el repositorio privado y, solo entonces, configurar el endpoint público `/events` en `dist/tracking-config.js` y publicar Pages.
 6. Abrir la invitación con `?pipo-test=1` para nuevas pruebas. Para el enlace real, quitar ese parámetro.
 
-Estado inicial: **endpoint vacío; aún sin conexión**. No hay contraseña de GitHub ni token en la página. El token vive exclusivamente como secreto del Worker; revocarlo en GitHub detiene la escritura.
+Estado actual: **conectado y verificado**. Receptor: `https://lati-cita-privada.private-api.workers.dev/events`. Se comprobó un historial de prueba con 2 agregados y 1 retirada, reenvío sin duplicados, plan separado y PNG idéntico al original. No hay contraseña de GitHub ni token en la página. El token está en el binding `GITHUB_ARCHIVE_TOKEN` de tipo `secret_text`; revocarlo o dejarlo caducar en GitHub detiene la escritura.
 
 El receptor no ofrece lectura de respuestas: se consultan entrando al repositorio privado con tu propia cuenta. El origen de escritura permitido es el del portafolio. CORS no identifica personas ni impide clientes programáticos; para uso público amplio, configurar límites y protección de abuso en Cloudflare. El servicio no registra IP ni ubicación en los JSON.
 

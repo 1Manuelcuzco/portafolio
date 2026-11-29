@@ -1,4 +1,4 @@
-# ¿Salimos? — versión 1.0.0
+# ¿Salimos? — versión 1.1.0
 
 Una invitación interactiva para organizar una cita en Cajamarca, acompañada por Lati, un lorito crema y durazno. Incluye antojos y variedades, ambiente, fecha, hora, nota, confirmación animada y una invitación descargable en PNG.
 
@@ -6,13 +6,13 @@ Una invitación interactiva para organizar una cita en Cajamarca, acompañada po
 
 `dist/` contiene la página estática completa. Copiar su contenido a la carpeta elegida del portafolio (por ejemplo, `cita/`) permite publicarla como subproyecto de GitHub Pages. Las rutas de los recursos son relativas. No requiere compilación.
 
-## Datos privados — conexión pendiente
+## Datos privados — conexión activa
 
-**Conexión elegida:** función de Cloudflare y repositorio privado de GitHub, sin base de datos. Preparación y pasos finales en [`private-api/GITHUB_SETUP.md`](private-api/GITHUB_SETUP.md).
+**Conexión activa:** función de Cloudflare y repositorio privado de GitHub, sin base de datos. Configuración y mantenimiento en [`private-api/GITHUB_SETUP.md`](private-api/GITHUB_SETUP.md).
 
-La configuración pública de `dist/tracking-config.js` mantiene `endpoint` vacío: las selecciones y la imagen se conservan en el navegador; todavía no llegan al organizador ni a GitHub.
+`dist/tracking-config.js` utiliza el receptor HTTPS del Worker. El historial, los planes y las imágenes se guardan en `1Manuelcuzco/cita-datos-privados`. El frontend solo puede enviar datos; la lectura exige entrar a la cuenta de GitHub con acceso al repositorio privado.
 
-`private-api/` prepara el receptor separado para el historial y los planes confirmados. También permite archivar el mismo PNG descargable en un repositorio privado separado. La configuración, los secretos y la conexión se completarán al final; consultar `private-api/README.md`.
+El token no está en la página ni en Git: está configurado como secreto del Worker. La cola del navegador conserva las respuestas y el PNG si falla el envío y reintenta mientras la página está abierta o en una visita posterior. No se garantiza envío después de cerrar la pestaña o borrar sus datos. Para pruebas, abrir la página con `?pipo-test=1`.
 
 Publicar únicamente la página estática en Pages. No subir exportaciones, respuestas, secretos ni imágenes de invitaciones al repositorio público. Los directorios y archivos privados están excluidos mediante `.gitignore`.
 

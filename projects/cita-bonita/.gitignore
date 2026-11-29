@@ -1,0 +1,6 @@
+.dev.vars
+.env
+private-api/wrangler.jsonc
+private-api/.wrangler/
+private-data/
+node_modules/

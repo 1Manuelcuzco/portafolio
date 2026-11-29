@@ -1,0 +1,15 @@
+{
+  "name": "pipo-private-events",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-28",
+  "vars": {
+    "ALLOWED_ORIGINS": "https://YOUR-USERNAME.github.io",
+    "GITHUB_ARCHIVE_REPO": "YOUR-USERNAME/YOUR-PRIVATE-INVITATIONS-REPO"
+  },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "pipo-private-events",
+    "database_id": "REPLACE_WITH_DATABASE_ID"
+  }]
+  // ADMIN_TOKEN and GITHUB_ARCHIVE_TOKEN must be secrets, never committed or in dist/.
+}

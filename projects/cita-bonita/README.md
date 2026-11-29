@@ -8,6 +8,8 @@ Una invitación interactiva para organizar una cita en Cajamarca, acompañada po
 
 ## Datos privados — conexión pendiente
 
+**Conexión elegida:** función de Cloudflare y repositorio privado de GitHub, sin base de datos. Preparación y pasos finales en [`private-api/GITHUB_SETUP.md`](private-api/GITHUB_SETUP.md).
+
 La configuración pública de `dist/tracking-config.js` mantiene `endpoint` vacío: las selecciones y la imagen se conservan en el navegador; todavía no llegan al organizador ni a GitHub.
 
 `private-api/` prepara el receptor separado para el historial y los planes confirmados. También permite archivar el mismo PNG descargable en un repositorio privado separado. La configuración, los secretos y la conexión se completarán al final; consultar `private-api/README.md`.

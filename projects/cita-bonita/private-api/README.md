@@ -1,5 +1,7 @@
 # Registro privado de Pipo — conexión pendiente
 
+**La opción elegida ahora es guardar historial, planes y PNG en GitHub privado sin D1.** Usar [`GITHUB_SETUP.md`](GITHUB_SETUP.md) y `wrangler.github.jsonc`. El resto de este documento describe la alternativa anterior con D1.
+
 La web de `dist/` sigue siendo estática y compatible con GitHub Pages, incluso en una subcarpeta. El receptor de este directorio se despliega **aparte**, en Cloudflare Workers con D1. No se ha creado ninguna base de datos ni conectado ningún endpoint.
 
 ## Qué queda preparado

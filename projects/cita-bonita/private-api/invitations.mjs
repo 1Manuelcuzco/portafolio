@@ -12,12 +12,12 @@ async function readPng(request){
 export async function archiveInvitation(request,env,json,github=fetch){
  const url=new URL(request.url),planId=url.searchParams.get('plan'),session=url.searchParams.get('session'),mode=url.searchParams.get('mode');
  if(!ID.test(planId||'')||!ID.test(session||'')||!['test','live'].includes(mode))return json({error:'invalid_plan'},400);
- if(!env.DB||!env.GITHUB_ARCHIVE_TOKEN||!/^[-\w.]+\/[-\w.]+$/.test(env.GITHUB_ARCHIVE_REPO||''))return json({error:'archive_not_configured'},503);
+ if((!env.DB&&!env.readConfirmedPlan)||!env.GITHUB_ARCHIVE_TOKEN||!/^[-\w.]+\/[-\w.]+$/.test(env.GITHUB_ARCHIVE_REPO||''))return json({error:'archive_not_configured'},503);
  if(request.headers.get('Content-Type')!=='image/png')return json({error:'png_required'},415);
  if(Number(request.headers.get('Content-Length'))>MAX_PNG)return json({error:'too_large'},413);
  let bytes;try{bytes=await readPng(request)}catch(e){return json({error:e.message},e.message==='too_large'?413:400)}
  try{
-  const found=await env.DB.prepare('SELECT payload FROM confirmed_plans WHERE plan_id=? AND session_id=? AND mode=?').bind(planId,session,mode).all();
+  const found=env.readConfirmedPlan?await env.readConfirmedPlan():await env.DB.prepare('SELECT payload FROM confirmed_plans WHERE plan_id=? AND session_id=? AND mode=?').bind(planId,session,mode).all();
   if(!found.results.length)return json({error:'confirmation_pending'},409);
   const base='https://api.github.com/repos/'+env.GITHUB_ARCHIVE_REPO,headers={'Authorization':'Bearer '+env.GITHUB_ARCHIVE_TOKEN,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'Pipo-private-invitations'};
   // Recheck visibility every time. Refuse to write a PNG to a public repository.

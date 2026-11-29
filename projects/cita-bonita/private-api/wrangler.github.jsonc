@@ -1,0 +1,12 @@
+{
+  "name": "lati-cita-privada",
+  "main": "github-worker.mjs",
+  "compatibility_date": "2026-11-29",
+  "workers_dev": true,
+  "vars": {
+    "ALLOWED_ORIGINS": "https://1manuelcuzco.github.io",
+    "GITHUB_ARCHIVE_REPO": "1Manuelcuzco/cita-datos-privados"
+  },
+  "observability": { "enabled": false }
+  // GITHUB_ARCHIVE_TOKEN is a Worker secret, never a config value.
+}

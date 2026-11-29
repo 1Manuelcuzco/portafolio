@@ -1,12 +1,14 @@
 import {validEvent} from './worker.mjs';
 import {openArchive,StorageError} from './github-storage.mjs';
 import {archiveInvitation} from './invitations.mjs';
+import {servePanel} from './panel.mjs';
 const ID=/^[a-zA-Z0-9_-]{8,100}$/;
 async function readJson(request){const reader=request.body?.getReader();if(!reader)throw Error();const chunks=[];let length=0;while(true){const part=await reader.read();if(part.done)break;length+=part.value.length;if(length>60000){await reader.cancel();throw Error()}chunks.push(part.value);}const bytes=new Uint8Array(length);let offset=0;for(const chunk of chunks){bytes.set(chunk,offset);offset+=chunk.length;}return JSON.parse(new TextDecoder().decode(bytes));}
-export function createReceiver(send=fetch){return {async fetch(request,env){
+export function createReceiver(send=fetch){return {async fetch(request,env,ctx){
  const url=new URL(request.url),origin=request.headers.get('Origin'),allowed=new Set((env.ALLOWED_ORIGINS||'').split(',').map(s=>s.trim()).filter(Boolean));
  const cors=allowed.has(origin)?{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Vary':'Origin'}:{};
  const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...cors}});
+ if(url.pathname==='/panel'||url.pathname.startsWith('/panel/'))return servePanel(request,env,ctx,send);
  if(url.pathname==='/health'&&request.method==='GET')return json({service:'lati-private-archive',version:'1.1.0'});
  if(!['/events','/invitations'].includes(url.pathname))return json({error:'not_found'},404);
  if(!origin||!allowed.has(origin))return json({error:'origin_not_allowed'},403);

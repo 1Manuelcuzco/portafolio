@@ -5,7 +5,8 @@
   "workers_dev": true,
   "vars": {
     "ALLOWED_ORIGINS": "https://1manuelcuzco.github.io",
-    "GITHUB_ARCHIVE_REPO": "1Manuelcuzco/cita-datos-privados"
+    "GITHUB_ARCHIVE_REPO": "1Manuelcuzco/cita-datos-privados",
+    "OWNER_EMAIL": "manuel812e@gmail.com"
   },
   "observability": { "enabled": false }
   // GITHUB_ARCHIVE_TOKEN is a Worker secret, never a config value.

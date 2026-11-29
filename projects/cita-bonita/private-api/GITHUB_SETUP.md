@@ -1,5 +1,7 @@
 # Conexión elegida: GitHub privado, sin base de datos
 
+Panel de consulta privado: ver [`PANEL.md`](PANEL.md). Su interfaz y protección están desplegadas; falta activar Cloudflare Access en la cuenta para iniciar sesión.
+
 Repositorio de archivos: `1Manuelcuzco/cita-datos-privados` (privado).
 Página: `https://1manuelcuzco.github.io/portafolio/cita/`.
 Receptor: `github-worker.mjs`; configuración: `wrangler.github.jsonc`.

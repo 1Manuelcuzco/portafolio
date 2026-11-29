@@ -1,0 +1,14 @@
+{
+  "name": "Panel de Lati",
+  "type": "self_hosted",
+  "domain": "lati-cita-privada.private-api.workers.dev/panel",
+  "session_duration": "24h",
+  "policies": [
+    {
+      "name": "Solo el propietario",
+      "decision": "allow",
+      "precedence": 1,
+      "include": [{ "email": { "email": "manuel812e@gmail.com" } }]
+    }
+  ]
+}

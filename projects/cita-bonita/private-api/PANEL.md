@@ -28,4 +28,10 @@ No proteger el dominio entero del receptor sin excepciones: eso interrumpiría e
 
 ## Verificación
 
-26 pruebas unitarias pasaron, incluidas denegación sin sesión, correo ajeno, cabeceras falsificadas, protección de PNG y ausencia de caché pública. Se comprobó la interfaz localmente en escritorio y pantalla pequeña con datos sintéticos. En producción, `/panel`, `/panel/api/sessions` y `/panel/image/…` redirigen al inicio de sesión sin mostrar contenido privado; `/events` responde 200 y su preflight 204 desde el portafolio. El primer inicio de sesión real debe completarlo personalmente el propietario.
+29 pruebas unitarias pasaron, incluidas denegación sin sesión, correo ajeno, cabeceras falsificadas, protección de PNG y ausencia de caché pública. Se comprobó la interfaz localmente en escritorio y pantalla pequeña con datos sintéticos. En producción, `/panel`, `/panel/api/sessions` y `/panel/image/…` redirigen al inicio de sesión sin mostrar contenido privado; `/events` responde 200 y su preflight 204 desde el portafolio. El primer inicio de sesión real debe completarlo personalmente el propietario.
+
+## Archivar respuestas
+
+El botón Archivar respuestas archiva todas las visitas del filtro elegido (reales o pruebas), tras confirmación. Ver archivadas permite consultarlas y Restaurar respuestas las devuelve a la lista activa. No se eliminan historiales, planes ni imágenes. Los índices privados archivo/live.json y archivo/test.json guardan los identificadores archivados y la fecha. Las nuevas visitas siguen apareciendo en la lista activa; los eventos tardíos de una visita archivada siguen guardándose sin reactivarla.
+
+La operación exige identidad del propietario, POST JSON y Origin del mismo panel. Se verificaron archivado, restauración, separación de modos, conservación de archivos y conflictos de escritura con pruebas automatizadas; la interfaz se comprobó con datos sintéticos locales.

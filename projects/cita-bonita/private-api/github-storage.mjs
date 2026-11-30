@@ -27,7 +27,19 @@ export async function openArchive(env,send=fetch){
  }
  async function list(path){const response=await request(base+'/contents/'+path);if(response.status===404)return [];if(!response.ok)throw new StorageError('archive_unavailable');const payload=await response.json(),entries=Array.isArray(payload)?payload:payload.entries;if(!Array.isArray(entries))throw new StorageError('archive_unavailable');return entries.filter(e=>e.type==='file').map(e=>({name:e.name}));}
  async function image(path){const response=await request(base+'/contents/'+path,{headers:{Accept:'application/vnd.github.raw+json'}});if(response.status===404)return null;if(!response.ok)throw new StorageError('archive_unavailable');const bytes=new Uint8Array(await response.arrayBuffer());if(bytes.length>2*1024*1024||bytes.length<8||![137,80,78,71,13,10,26,10].every((n,i)=>bytes[i]===n))throw new StorageError('invalid_image');return bytes;}
- return {read,immutable,append,list,image};
+ async function archivedSessions(mode){const index=await read('archivo/'+mode+'.json');return new Set((index?.value.items||[]).map(item=>item.sessionId));}
+ async function setArchived(mode,ids,archived){
+  const path='archivo/'+mode+'.json',timestamp=new Date().toISOString();
+  for(let attempt=0;attempt<4;attempt++){
+   const old=await read(path),items=new Map((old?.value.items||[]).map(item=>[item.sessionId,item]));let changed=0;
+   for(const sessionId of ids){if(archived&&!items.has(sessionId)){items.set(sessionId,{sessionId,archivedAt:timestamp});changed++;}else if(!archived&&items.delete(sessionId))changed++;}
+   if(!changed)return {changed:0};
+   const response=await write(path,{schemaVersion:1,mode,items:[...items.values()].sort((a,b)=>a.sessionId.localeCompare(b.sessionId)),updatedAt:timestamp},old?.sha);
+   if(response.ok)return {changed};if(![409,422].includes(response.status))throw new StorageError('archive_unavailable');
+  }
+  throw new StorageError('archive_conflict');
+ }
+ return {read,immutable,append,list,image,archivedSessions,setArchived};
 }
 export function countSelections(events){const counts=new Map();for(const event of events){if(event.type!=='selection')continue;const d=event.data,key=JSON.stringify([d.groupId,d.option]);if(!counts.has(key))counts.set(key,{groupId:d.groupId,groupName:d.groupName,option:d.option,adds:0,removes:0});counts.get(key)[d.action==='add'?'adds':'removes']++;}return [...counts.values()];}
 export {StorageError};

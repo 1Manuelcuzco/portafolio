@@ -1,3 +1,4 @@
+import {currentSelection} from './current-selection.mjs';
 // GitHub credentials exist only in the Worker's environment, never in Pages.
 const MAX_FILE = 900000;
 class StorageError extends Error { constructor(code){super(code);this.code=code;} }
@@ -19,7 +20,7 @@ export async function openArchive(env,send=fetch){
    for(const event of incoming){if(events.has(event.id)){if(JSON.stringify(events.get(event.id))!==JSON.stringify(event))throw new StorageError('event_conflict');}else{events.set(event.id,event);added=true;}}
    if(!added)return;
    const ordered=[...events.values()].sort((a,b)=>a.sequence-b.sequence||a.id.localeCompare(b.id));
-   const report={schemaVersion:1,sessionId,mode,events:ordered,counts:countSelections(ordered),latestReview:[...ordered].reverse().find(e=>e.type==='completion')?.data.snapshot||null,confirmedPlanIds:ordered.filter(e=>e.type==='plan_confirmed').map(e=>e.data.plan.planId)};
+   const report={schemaVersion:1,sessionId,mode,events:ordered,counts:countSelections(ordered),currentSelection:currentSelection(ordered),latestReview:[...ordered].reverse().find(e=>e.type==='completion')?.data.snapshot||null,confirmedPlanIds:ordered.filter(e=>e.type==='plan_confirmed').map(e=>e.data.plan.planId)};
    const response=await write(path,report,old?.sha);if(response.ok)return;if(![409,422].includes(response.status))throw new StorageError('archive_unavailable');
   }
   throw new StorageError('archive_conflict');

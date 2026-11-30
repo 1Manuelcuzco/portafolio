@@ -1,5 +1,6 @@
 import {openArchive} from './github-storage.mjs';
 import {panelHtml} from './panel-view.mjs';
+import {currentSelection} from './current-selection.mjs';
 const ID=/^[a-zA-Z0-9_-]{8,100}$/;
 const privateHeaders={'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer','Vary':'Cookie, Cf-Access-Jwt-Assertion'};
 export async function ownerAuthorized(env,ctx){
@@ -25,7 +26,7 @@ export async function servePanel(request,env,ctx,send=fetch){
    sessions.sort((a,b)=>(b.lastAt||'').localeCompare(a.lastAt||''));return json({sessions,total:files.length,nextOffset:offset+page.length<files.length?offset+page.length:null});
   }
   const sessionMatch=pathname.match(/^\/panel\/api\/session\/([a-zA-Z0-9_-]{8,100})$/);
-  if(sessionMatch){const archive=await openArchive(env,send),record=await archive.read('historial/'+mode+'/'+sessionMatch[1]+'.json');if(!record)return json({error:'not_found'},404);const ids=[...new Set(record.value.confirmedPlanIds||[])].filter(id=>ID.test(id)).slice(-20);const plans=[];for(const id of ids){const plan=await archive.read('planes/'+mode+'/'+id+'.json');if(plan&&plan.value.sessionId===sessionMatch[1]&&plan.value.mode===mode)plans.push(plan.value);}return json({history:record.value,plans});}
+  if(sessionMatch){const archive=await openArchive(env,send),record=await archive.read('historial/'+mode+'/'+sessionMatch[1]+'.json');if(!record)return json({error:'not_found'},404);const ids=[...new Set(record.value.confirmedPlanIds||[])].filter(id=>ID.test(id)).slice(-20);const plans=[];for(const id of ids){const plan=await archive.read('planes/'+mode+'/'+id+'.json');if(plan&&plan.value.sessionId===sessionMatch[1]&&plan.value.mode===mode)plans.push(plan.value);}return json({history:{...record.value,currentSelection:record.value.currentSelection||currentSelection(record.value.events||[])},plans});}
   const imageMatch=pathname.match(/^\/panel\/image\/([a-zA-Z0-9_-]{8,100})$/);
   if(imageMatch){const archive=await openArchive(env,send),bytes=await archive.image('invitations/'+mode+'/'+imageMatch[1]+'.png');if(!bytes)return json({error:'not_found'},404);return new Response(bytes,{headers:{...privateHeaders,'Content-Type':'image/png',...(url.searchParams.get('download')==='1'?{'Content-Disposition':'attachment; filename="invitacion-'+imageMatch[1]+'.png"'}:{})}});}
   return json({error:'not_found'},404);

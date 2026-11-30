@@ -282,6 +282,7 @@ function captureChoices(reason){window.PipoAnalytics?.capture(answers,foodGroups
 captureChoices('initial');
 document.addEventListener('change',()=>{clearTimeout(trackingTextTimer);queueMicrotask(()=>captureChoices('change'))});
 document.addEventListener('click',()=>queueMicrotask(()=>captureChoices('click')));
-document.addEventListener('input',event=>{if(event.target.matches('textarea')){clearTimeout(trackingTextTimer);trackingTextTimer=setTimeout(()=>captureChoices('text_commit'),800)}});
+document.addEventListener('input',event=>{if(event.target.matches('#date,#time')){answers[event.target.id]=event.target.value;captureChoices('input')}else if(event.target.matches('textarea')){clearTimeout(trackingTextTimer);trackingTextTimer=setTimeout(()=>captureChoices('text_commit'),400)}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(trackingTextTimer);captureChoices('hidden');window.PipoAnalytics?.flush(true)}});
 window.addEventListener('pagehide',()=>{clearTimeout(trackingTextTimer);captureChoices('pagehide');window.PipoAnalytics?.flush(true)});
 

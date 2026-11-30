@@ -4,7 +4,8 @@
   function createTracker(options) {
     const { config = {}, storage, sessionStorage, fetch: send, crypto, now = () => new Date().toISOString(), setTimeout: later, clearTimeout: cancel } = options;
     const prefix = 'pipo.event.v1.';
-    let memory = new Map(), busy = false, retryTimer, saveTimer, failures = 0, sequence = 0, storageError = false;
+    let memory = new Map(), busy = false, retryTimer, sendQueued = false, failures = 0, sequence = 0, storageError = false, capturedState;
+    const inFlight = new Set();
     const uid = () => crypto.randomUUID();
     let sessionId;
     try { sessionId = sessionStorage.getItem('pipo.session.v1') || uid(); sessionStorage.setItem('pipo.session.v1', sessionId); sequence = Number(sessionStorage.getItem('pipo.sequence.v1')) || 0; } catch { sessionId = uid(); }
@@ -16,22 +17,28 @@
     }
     function emit(type, data) {
       if (config.enabled === false) return;
-      const event = { schemaVersion: 1, id: uid(), sessionId, sequence: ++sequence, at: now(), mode, type, data };
+      const payload = capturedState && ['session_start','selection','surprise','field_change'].includes(type) ? { ...data, snapshot: clone(capturedState) } : data;
+      const event = { schemaVersion: 1, id: uid(), sessionId, sequence: ++sequence, at: now(), mode, type, data: payload };
       memory.set(event.id, event);
       try { storage.setItem(prefix + event.id, JSON.stringify(event)); memory.delete(event.id); sessionStorage.setItem('pipo.sequence.v1', String(sequence)); } catch { storageError = true; }
-      cancel(saveTimer); saveTimer = later(() => flush(), 350);
+      // Send after this interaction's synchronous changes, without a debounce
+      // or waiting for blur, navigation, summary, or confirmation.
+      if (!sendQueued) { sendQueued = true; Promise.resolve().then(() => { sendQueued = false; return flush(); }); }
       return event;
     }
     function acknowledge(ids) { for (const id of ids) { memory.delete(id); try { storage.removeItem(prefix + id); } catch { storageError = true; } } }
     async function flush(keepalive = false) {
-      if (!config.endpoint || config.enabled === false || busy) return;
+      if (!config.endpoint || config.enabled === false || (busy && !keepalive)) return;
       // HTTPS only, with localhost HTTP allowed for development.
       let endpoint; try { endpoint = new URL(config.endpoint); } catch { return; }
       if (endpoint.protocol !== 'https:' && !['localhost', '127.0.0.1'].includes(endpoint.hostname)) return;
-      const batch = pending().slice(0, 25); if (!batch.length) return;
-      busy = true;
+      const batch = [];
+      for (const event of pending().filter(e => !inFlight.has(e.id))) { const candidate = [...batch,event]; if (candidate.length > 25 || new TextEncoder().encode(JSON.stringify({schemaVersion:1,events:candidate})).length > 58000) break; batch.push(event); }
+      if (!batch.length) return;
+      const ownsLock = !busy; if (ownsLock) busy = true;
+      cancel(retryTimer); batch.forEach(e => inFlight.add(e.id));
       try {
-        const response = await send(endpoint.href, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ schemaVersion: 1, events: batch }), credentials: 'omit', keepalive });
+        const response = await send(endpoint.href, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ schemaVersion: 1, events: batch }), credentials: 'omit', keepalive: true });
         if (!response.ok) throw new Error('Collector unavailable');
         const result = await response.json();
         const sent = new Set(batch.map(e => e.id));
@@ -39,17 +46,21 @@
         const accepted = result.acceptedIds.filter(id => sent.has(id));
         if (!accepted.length) throw new Error('No events acknowledged');
         acknowledge(accepted); failures = 0;
-        if (pending().length) { cancel(retryTimer); retryTimer = later(() => flush(), 100); }
+        if (pending().length) { cancel(retryTimer); retryTimer = later(() => flush(), 0); }
       } catch {
         failures++;
         cancel(retryTimer); retryTimer = later(() => flush(), Math.min(60000, 1000 * 2 ** Math.min(failures, 6)));
-      } finally { busy = false; }
+      } finally { batch.forEach(e => inFlight.delete(e.id)); if (ownsLock) busy = false; }
     }
     let previous;
     const clone = state => JSON.parse(JSON.stringify(state));
     function capture(state, catalog, reason = 'interaction') {
       if (config.enabled === false) return;
       const current = clone(state), labels = Object.fromEntries(catalog.map(g => [g.id, g.name]));
+      capturedState = current;
+      if (!previous || JSON.stringify(previous) !== JSON.stringify(current)) {
+        try { storage.setItem('pipo.draft.v1.' + sessionId, JSON.stringify({sessionId,mode,at:now(),snapshot:current})); } catch { storageError = true; }
+      }
       if (!previous) { previous = current; emit('session_start', { flowVersion: config.flowVersion || 'v1', city: 'Cajamarca' }); return; }
       for (const groupId of new Set([...Object.keys(previous.cravings), ...Object.keys(current.cravings)])) {
         const before = previous.cravings[groupId], after = current.cravings[groupId], base = { groupId, groupName: labels[groupId] || groupId };

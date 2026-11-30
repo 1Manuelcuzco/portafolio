@@ -1,4 +1,4 @@
-# Invitación con Lati — v1.1.0
+# Invitación con Lati — v1.2.0
 
 El proyecto completo vive en `projects/cita-bonita/`. La compilación del portafolio copia exclusivamente `projects/cita-bonita/dist/` a `build/cita/`.
 

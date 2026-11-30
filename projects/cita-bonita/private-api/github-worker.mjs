@@ -9,7 +9,7 @@ export function createReceiver(send=fetch){return {async fetch(request,env,ctx){
  const cors=allowed.has(origin)?{'Access-Control-Allow-Origin':origin,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'Content-Type','Vary':'Origin'}:{};
  const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff',...cors}});
  if(url.pathname==='/panel'||url.pathname.startsWith('/panel/'))return servePanel(request,env,ctx,send);
- if(url.pathname==='/health'&&request.method==='GET')return json({service:'lati-private-archive',version:'1.1.0'});
+ if(url.pathname==='/health'&&request.method==='GET')return json({service:'lati-private-archive',version:'1.2.0'});
  if(!['/events','/invitations'].includes(url.pathname))return json({error:'not_found'},404);
  if(!origin||!allowed.has(origin))return json({error:'origin_not_allowed'},403);
  if(request.method==='OPTIONS')return new Response(null,{status:204,headers:cors});

@@ -1,5 +1,12 @@
 # Cambios
 
+## 1.2.0 — 2026-11-29
+
+- Cada selección se persiste localmente y se envía automáticamente al terminar esa misma interacción, sin esperar otra acción ni confirmar.
+- Las peticiones en curso pueden continuar al salir; los cambios nuevos intentan enviarse también al ocultar o cerrar la página.
+- El historial privado conserva una copia exacta de las últimas elecciones aunque no haya resumen ni confirmación.
+- El panel privado muestra «Últimas elecciones guardadas» separadas de los planes confirmados y reconstruye también los historiales anteriores.
+
 ## 1.1.0 — 2026-11-29
 
 - Conectados el historial y los conteos a un repositorio privado de GitHub mediante Cloudflare Workers, sin D1.

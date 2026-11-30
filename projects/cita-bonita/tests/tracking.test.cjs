@@ -77,3 +77,17 @@ test('confirmation is separate from summaries, immutable, and repeated confirmat
   assert.notEqual(f.tracker.confirm(state,view).plan.planId,first.plan.planId);
   assert(f.local.getItem('pipo.plan.v1.'+first.plan.planId));
 });
+
+test('a selection is persisted and sent automatically without another interaction or confirmation', async () => {
+  const calls=[];const f=fixture({endpoint:'https://collector.example/events'},{fetch:async(_url,init)=>{const events=JSON.parse(init.body).events;calls.push({events,keepalive:init.keepalive});return {ok:true,json:async()=>({acceptedIds:events.map(e=>e.id)})}}});
+  const state={...initial(),moods:[]};f.tracker.capture(state,catalog);state.cravings.coffee=['Latte'];f.tracker.capture(state,catalog);
+  const draft=JSON.parse(f.local.getItem('pipo.draft.v1.'+f.tracker.status().sessionId));assert.deepEqual(draft.snapshot.cravings,{coffee:['Latte']});
+  await new Promise(resolve=>setImmediate(resolve));assert.equal(calls.length,1);assert.equal(calls[0].keepalive,true);assert.ok(calls[0].events.some(e=>e.type==='selection'&&e.data.option==='Latte'));assert.ok(!calls[0].events.some(e=>['completion','plan_confirmed'].includes(e.type)));assert.deepEqual(calls[0].events.at(-1).data.snapshot,state);assert.equal(f.tracker.pending().length,0);
+});
+
+test('leaving while a save is in flight sends newer changes with keepalive', async () => {
+  const calls=[],resolvers=[];const f=fixture({endpoint:'https://collector.example/events'},{fetch:(_url,init)=>{const events=JSON.parse(init.body).events;calls.push({events,keepalive:init.keepalive});return new Promise(resolve=>resolvers.push(()=>resolve({ok:true,json:async()=>({acceptedIds:events.map(e=>e.id)})})))}});
+  const state=initial();f.tracker.capture(state,catalog);await Promise.resolve();assert.equal(calls.length,1);
+  state.cravings.coffee=[];f.tracker.capture(state,catalog);const closing=f.tracker.flush(true);assert.equal(calls.length,2);assert.equal(calls[1].keepalive,true);assert.ok(calls[1].events.every(e=>e.type==='selection'));assert.equal(calls[1].events[0].data.action,'add');
+  resolvers[1]();await closing;resolvers[0]();await new Promise(resolve=>setImmediate(resolve));assert.equal(f.tracker.pending().length,0);
+});

@@ -30,7 +30,7 @@ test('GitHub receiver refuses public reads, foreign origins, invalid events and 
 test('history merges retries without counting twice and keeps test sessions separate',async()=>{
  const f=fixture(),first=event('event-example-001',1,'selection',{groupId:'coffee',groupName:'Café',option:'Latte',action:'add'}),second=event('event-example-002',2,'selection',{...first.data,action:'remove'});
  f.conflict();assert.equal((await f.post([first])).status,200);assert.equal((await f.post([first,second])).status,200);assert.equal((await f.post([first,second])).status,200);
- const report=JSON.parse(f.files.get('historial/live/session-example-0001.json').bytes);assert.equal(report.events.length,2);assert.equal(report.counts[0].adds,1);assert.equal(report.counts[0].removes,1);assert.equal(f.writes(),2);
+ const report=JSON.parse(f.files.get('historial/live/session-example-0001.json').bytes);assert.equal(report.events.length,2);assert.equal(report.counts[0].adds,1);assert.equal(report.counts[0].removes,1);assert.equal(f.writes(),2);assert.deepEqual(report.currentSelection.cravings.coffee,[]);assert.deepEqual(report.confirmedPlanIds,[]);
  await f.post([{...first,mode:'test'}]);assert.ok(f.files.has('historial/test/session-example-0001.json'));
  f.fail();const response=await f.post([event('event-example-003',3,'completion',{snapshot:{surprise:true}})]);assert.equal(response.status,503);assert.equal((await response.json()).acceptedIds,undefined);
 });

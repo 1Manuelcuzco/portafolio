@@ -1,6 +1,6 @@
 # Conexión elegida: GitHub privado, sin base de datos
 
-Panel de consulta privado: ver [`PANEL.md`](PANEL.md). Su interfaz y protección están desplegadas; falta activar Cloudflare Access en la cuenta para iniciar sesión.
+Panel de consulta privado: ver [`PANEL.md`](PANEL.md). Su interfaz y protección están desplegadas y Cloudflare Access está activado. Entrada: `https://lati-cita-privada.private-api.workers.dev/panel`.
 
 Repositorio de archivos: `1Manuelcuzco/cita-datos-privados` (privado).
 Página: `https://1manuelcuzco.github.io/portafolio/cita/`.

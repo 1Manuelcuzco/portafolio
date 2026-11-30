@@ -10,11 +10,11 @@ El servidor exige una identidad de Cloudflare Access validada por la plataforma 
 
 El token de GitHub permanece en el secreto existente del Worker. La invitación pública sigue enviando a `/events` y `/invitations` sin iniciar sesión.
 
-## Activación pendiente de Cloudflare Access
+## Cloudflare Access activado
 
-El panel está desplegado y bloqueado (403) hasta activar Cloudflare Access. La API de la cuenta respondió `access.api.error.not_enabled`. El propietario debe habilitar Zero Trust/Access desde su panel de Cloudflare y aceptar personalmente cualquier alta o condición que aparezca.
+El propietario activó Zero Trust Free y creó la aplicación desde su cuenta. El panel y sus subrutas redirigen al inicio de sesión de `snowy-moon-7d06.cloudflareaccess.com`; las rutas públicas del receptor siguen funcionando. El servidor mantiene además la comprobación exacta de `OWNER_EMAIL`, independientemente de las reglas configuradas en Access.
 
-Después, crear una aplicación de Access de tipo **Self-hosted**, nombre **Panel de Lati**, para:
+La configuración prevista para la aplicación de tipo **Self-hosted**, nombre **Panel de Lati**, es:
 
 - Dominio: `lati-cita-privada.private-api.workers.dev`
 - Ruta: `/panel` (incluye sus subrutas).
@@ -26,4 +26,4 @@ No proteger el dominio entero del receptor sin excepciones: eso interrumpiría e
 
 ## Verificación
 
-22 pruebas unitarias pasaron, incluidas denegación sin sesión, correo ajeno, cabeceras falsificadas, protección de PNG y ausencia de caché pública. Se comprobó la interfaz localmente en escritorio y pantalla pequeña con datos sintéticos. En producción, `/panel`, `/panel/api/sessions` y `/panel/image/…` devuelven 403 sin Access, y el receptor público sigue respondiendo 200. Falta probar la entrada real del propietario después de habilitar Access.
+22 pruebas unitarias pasaron, incluidas denegación sin sesión, correo ajeno, cabeceras falsificadas, protección de PNG y ausencia de caché pública. Se comprobó la interfaz localmente en escritorio y pantalla pequeña con datos sintéticos. En producción, `/panel`, `/panel/api/sessions` y `/panel/image/…` redirigen al inicio de sesión sin mostrar contenido privado; `/events` responde 200 y su preflight 204 desde el portafolio. El primer inicio de sesión real debe completarlo personalmente el propietario.

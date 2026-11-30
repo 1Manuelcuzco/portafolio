@@ -3,7 +3,7 @@
 Panel de consulta privado: ver [`PANEL.md`](PANEL.md). Su interfaz y protección están desplegadas y Cloudflare Access está activado. Entrada: `https://lati-cita-privada.private-api.workers.dev/panel`.
 
 Repositorio de archivos: `1Manuelcuzco/cita-datos-privados` (privado).
-Página: `https://1manuelcuzco.github.io/portafolio/cita/`.
+Página: `https://1manuelcuzco.github.io/portafolio/para-ti/cita/`.
 Receptor: `github-worker.mjs`; configuración: `wrangler.github.jsonc`.
 
 ## Archivos que podrás ver en GitHub

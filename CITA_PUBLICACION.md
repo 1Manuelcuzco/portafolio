@@ -1,8 +1,8 @@
 # Invitación con Lati — v1.2.0
 
-El proyecto completo vive en `projects/cita-bonita/`. La compilación del portafolio copia exclusivamente `projects/cita-bonita/dist/` a `build/cita/`.
+El proyecto completo vive en `projects/cita-bonita/`. Antes de compilar, `scripts/copy-cita.js` sincroniza exclusivamente `projects/cita-bonita/dist/` con `public/para-ti/cita/`. React publica esa carpeta en `build/para-ti/cita/`. Para cambios de la invitación, editar la fuente en `projects/cita-bonita/dist/` y ejecutar `node scripts/copy-cita.js`.
 
-Dirección de publicación: https://1manuelcuzco.github.io/portafolio/cita/
+Dirección de publicación: https://1manuelcuzco.github.io/portafolio/para-ti/cita/
 
 El workflow existente publica al hacer push a `main`. No se añade la invitación al catálogo Para ti ni se envían notificaciones.
 

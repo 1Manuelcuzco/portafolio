@@ -30,10 +30,11 @@
       "mensaje": "projects/fisioapp-ae95d/messages/6698523207741749318"
     },
     "gracias-001-publicacion": {
-      "estado": "pendiente_revision",
+      "estado": "aceptado_fcm",
       "detalleId": "gracias-001",
       "fecha": "2026-12-01T02:08:08.294Z",
-      "run": "46558565204"
+      "run": "46558565204",
+      "mensaje": "projects/fisioapp-ae95d/messages/970937534463586568"
     }
   }
 }

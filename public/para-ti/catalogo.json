@@ -16,6 +16,22 @@
         "titulo": "Hay un detalle para ti 🌸",
         "mensaje": "Una flor para alegrar tu día. Toca para descubrirla."
       }
+    },
+    {
+      "id": "cita-001",
+      "nombre": "¿Planeamos algo?",
+      "descripcion": "Tengo una invitación especial para ti.",
+      "imagen": "https://1manuelcuzco.github.io/portafolio/para-ti/cita/portada.png",
+      "url": "https://1manuelcuzco.github.io/portafolio/para-ti/cita/",
+      "publicadoEn": "2026-11-30T09:00:00-05:00",
+      "visible": true,
+      "orden": 2,
+      "notificacion": {
+        "habilitada": true,
+        "id": "cita-001-publicacion",
+        "titulo": "¿Planeamos algo?",
+        "mensaje": "Tengo una invitación especial para ti."
+      }
     }
   ]
 }

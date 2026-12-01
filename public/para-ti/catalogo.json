@@ -12,7 +12,7 @@
       "orden": 1,
       "notificacion": {
         "habilitada": true,
-        "id": "gracias-001-publicacion",
+        "id": "gracias-002-publicacion",
         "titulo": "Gracias por instalar fisioApp",
         "mensaje": "Menos tiempo en la planificación, más tiempo para tus pacientes."
       }
@@ -28,7 +28,7 @@
       "orden": 2,
       "notificacion": {
         "habilitada": true,
-        "id": "flor-004-publicacion",
+        "id": "flor-005-publicacion",
         "titulo": "Hay un detalle para ti 🌸",
         "mensaje": "Una flor para alegrar tu día. Toca para descubrirla."
       }
@@ -44,7 +44,7 @@
       "orden": 3,
       "notificacion": {
         "habilitada": true,
-        "id": "cita-001-publicacion",
+        "id": "cita-002-publicacion",
         "titulo": "¿Planeamos algo?",
         "mensaje": "Tengo una invitación especial para ti."
       }

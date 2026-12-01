@@ -28,6 +28,12 @@
       "fecha": "2026-12-01T00:10:08.184Z",
       "run": "46542794881",
       "mensaje": "projects/fisioapp-ae95d/messages/6698523207741749318"
+    },
+    "gracias-001-publicacion": {
+      "estado": "pendiente_revision",
+      "detalleId": "gracias-001",
+      "fecha": "2026-12-01T02:08:08.294Z",
+      "run": "46558565204"
     }
   }
 }

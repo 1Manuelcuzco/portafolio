@@ -21,6 +21,12 @@
       "fecha": "2026-10-19T01:42:18.522Z",
       "run": "39186490540",
       "mensaje": "projects/fisioapp-ae95d/messages/-5598054740370542578"
+    },
+    "cita-001-publicacion": {
+      "estado": "pendiente_revision",
+      "detalleId": "cita-001",
+      "fecha": "2026-12-01T00:10:08.184Z",
+      "run": "46542794881"
     }
   }
 }

@@ -8,7 +8,7 @@
       "imagen": "https://1manuelcuzco.github.io/portafolio/para-ti/gracias/portada-v2.jpg"
       "url": "https://1manuelcuzco.github.io/portafolio/para-ti/gracias/",
       "publicadoEn": "2026-11-30T00:00:00-05:00",
-      "visible": true,
+      "visible": false,
       "orden": 1,
       "notificacion": {
         "habilitada": true,
@@ -24,7 +24,7 @@
       "imagen": "https://1manuelcuzco.github.io/portafolio/para-ti/flor/portada.png",
       "url": "https://1manuelcuzco.github.io/portafolio/para-ti/flor/",
       "publicadoEn": "2026-10-15T09:00:00-05:00",
-      "visible": true,
+      "visible": false,
       "orden": 2,
       "notificacion": {
         "habilitada": true,
@@ -40,7 +40,7 @@
       "imagen": "https://1manuelcuzco.github.io/portafolio/para-ti/cita/portada.png",
       "url": "https://1manuelcuzco.github.io/portafolio/para-ti/cita/",
       "publicadoEn": "2026-11-30T09:00:00-05:00",
-      "visible": true,
+      "visible": false,
       "orden": 3,
       "notificacion": {
         "habilitada": true,

@@ -2,6 +2,22 @@
   "version": 1,
   "detalles": [
     {
+      "id": "gracias-001",
+      "nombre": "Gracias por confiar en FisioApp",
+      "descripcion": "Un pequeño mensaje de agradecimiento por hacerla parte de tu día a día.",
+      "imagen": "https://1manuelcuzco.github.io/portafolio/para-ti/gracias/portada.jpg",
+      "url": "https://1manuelcuzco.github.io/portafolio/para-ti/gracias/",
+      "publicadoEn": "2026-11-30T00:00:00-05:00",
+      "visible": true,
+      "orden": 1,
+      "notificacion": {
+        "habilitada": true,
+        "id": "gracias-001-publicacion",
+        "titulo": "Gracias por instalar fisioApp",
+        "mensaje": "Menos tiempo en la planificación, más tiempo para tus pacientes."
+      }
+    },
+    {
       "id": "flor-001",
       "nombre": "Una flor para ti",
       "descripcion": "Un pequeño detalle para alegrar tu día.",
@@ -9,7 +25,7 @@
       "url": "https://1manuelcuzco.github.io/portafolio/para-ti/flor/",
       "publicadoEn": "2026-10-15T09:00:00-05:00",
       "visible": true,
-      "orden": 1,
+      "orden": 2,
       "notificacion": {
         "habilitada": true,
         "id": "flor-004-publicacion",
@@ -25,7 +41,7 @@
       "url": "https://1manuelcuzco.github.io/portafolio/para-ti/cita/",
       "publicadoEn": "2026-11-30T09:00:00-05:00",
       "visible": true,
-      "orden": 2,
+      "orden": 3,
       "notificacion": {
         "habilitada": true,
         "id": "cita-001-publicacion",

@@ -23,10 +23,11 @@
       "mensaje": "projects/fisioapp-ae95d/messages/-5598054740370542578"
     },
     "cita-001-publicacion": {
-      "estado": "pendiente_revision",
+      "estado": "aceptado_fcm",
       "detalleId": "cita-001",
       "fecha": "2026-12-01T00:10:08.184Z",
-      "run": "46542794881"
+      "run": "46542794881",
+      "mensaje": "projects/fisioapp-ae95d/messages/6698523207741749318"
     }
   }
 }

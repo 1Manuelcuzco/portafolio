@@ -24,7 +24,7 @@
       "imagen": "https://1manuelcuzco.github.io/portafolio/para-ti/flor/portada.png",
       "url": "https://1manuelcuzco.github.io/portafolio/para-ti/flor/",
       "publicadoEn": "2026-10-15T09:00:00-05:00",
-      "visible": false,
+      "visible": true,
       "orden": 2,
       "notificacion": {
         "habilitada": true,

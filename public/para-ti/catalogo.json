@@ -40,7 +40,7 @@
       "imagen": "https://1manuelcuzco.github.io/portafolio/para-ti/cita/portada.png",
       "url": "https://1manuelcuzco.github.io/portafolio/para-ti/cita/",
       "publicadoEn": "2026-11-30T09:00:00-05:00",
-      "visible": false,
+      "visible": true,
       "orden": 3,
       "notificacion": {
         "habilitada": true,

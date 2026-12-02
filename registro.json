@@ -42,6 +42,12 @@
       "fecha": "2026-12-02T01:28:49.249Z",
       "run": "46787432145",
       "mensaje": "projects/fisioapp-ae95d/messages/-365308759088481764"
+    },
+    "flor-005-publicacion": {
+      "estado": "pendiente_revision",
+      "detalleId": "flor-001",
+      "fecha": "2026-12-02T01:28:51.186Z",
+      "run": "46787432145"
     }
   }
 }

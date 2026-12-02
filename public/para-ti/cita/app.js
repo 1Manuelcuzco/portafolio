@@ -103,7 +103,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelReact
 function minDate(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function dateLabel(){return new Date(answers.date+'T12:00:00').toLocaleDateString('es-PE',{weekday:'long',day:'numeric',month:'long'})}
 function timeLabel(){const [h,m]=answers.time.split(':').map(Number);return (h%12||12)+':'+String(m).padStart(2,'0')+' '+(h<12?'a. m.':'p. m.')}
-function summary(){return '¿Quedamos así? ♡\n\nMis antojos: '+cravingsLabel()+'\nAmbiente: '+ambienceLabel()+'\n'+dateLabel()+' a las '+timeLabel()+'\nEl lugar es sorpresa.'+(answers.note.trim()?'\nMi nota: '+answers.note.trim():'')+'\n\nTengo ganas de verte.'}
+function summary(){return '¿Quedamos así? ♡\n\nMis antojos: '+cravingsLabel()+'\nAmbiente: '+ambienceLabel()+'\n'+dateLabel()+' a las '+timeLabel()+'\nEl lugar es sorpresa.'+(answers.note.trim()?'\nMi nota: '+answers.note.trim():'')+'\n\nEse café que tenemos pendiente…'}
 function focusQuestion(){const h=$('#content h1');h.tabIndex=-1;h.focus({preventScroll:true})}
 function celebrate(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<18;i++){const e=document.createElement('span');e.className='confetto';e.textContent=i%2?'♥':'✦';e.style.left=Math.random()*100+'%';e.style.animationDelay=Math.random()*.7+'s';$('#confetti').append(e);setTimeout(()=>e.remove(),4500)}}
 
@@ -155,7 +155,7 @@ async function downloadInvitation(){
  try{const saved=await window.PipoInvitationStore.get(confirmedResult.plan.planId).catch(()=>null);await window.PipoInvitation.download(confirmedResult.plan,$('.pipo-art'),saved?.blob);react('wink','Una copia para ti. Guárdala bonito.')}catch{ $('#error').textContent='No pudimos descargar la imagen. Inténtalo de nuevo.' }finally{b.disabled=false;b.textContent='Descargar mi invitación'}
 }
 function showConfirmed(){
- const c=$('#content');c.innerHTML='<span class="handwritten">Lati volvió con buenas noticias.</span><h1>Tenemos una cita.</h1><p class="confirmation-check">♡ Confirmada por ti</p>'+planSummaryMarkup()+'<button type="button" class="download-invitation" id="download-invitation">Descargar mi invitación</button><p class="download-hint">Una imagen para guardar este plan.</p>';
+ const c=$('#content');c.innerHTML='<span class="handwritten">Lati volvió con buenas noticias.</span><h1>Tenemos un plan.</h1><p class="confirmation-check">♡ Confirmado por ti</p>'+planSummaryMarkup()+'<button type="button" class="download-invitation" id="download-invitation">Descargar mi invitación</button><p class="download-hint">Una imagen para guardar este plan.</p>';
  fillPlanSummary();$('#download-invitation').onclick=downloadInvitation;$('#next').hidden=true;$('#back').textContent='Ajustar el plan';$('.card-foot').textContent='P. D. Ahora sí me voy a poner nervioso.';
  react('happy','¡Listo! Yo guardo la carta. Tú guarda la fecha.',3000);celebrate();focusQuestion();
 }
@@ -179,7 +179,7 @@ async function confirmDate(){
  form.inert=true;form.setAttribute('aria-busy','true');$('#next').disabled=true;
  try{
   window.PipoAnalytics.capture(answers,foodGroups,'confirmation');confirmedResult=window.PipoAnalytics.confirm(answers,invitationView());window.PipoAnalytics.flush();
-  $('#content').innerHTML='<span class="handwritten">Lo dejamos por escrito.</span><h1 tabindex="-1">Una carta para nosotros.</h1><div class="letter-stage"><div class="letter-paper"><span class="letter-heading">Nuestra cita ♡</span><p class="letter-text" aria-hidden="true"></p></div><div class="letter-envelope" aria-hidden="true"><span class="envelope-fold"></span><span class="envelope-front"></span><span class="envelope-flap"></span><span class="envelope-heart">♥</span></div></div><p class="letter-status" role="status" aria-live="polite">Escribiendo nuestro plan…</p>';
+  $('#content').innerHTML='<span class="handwritten">Lo dejamos por escrito.</span><h1 tabindex="-1">Una carta para nosotros.</h1><div class="letter-stage"><div class="letter-paper"><span class="letter-heading">Nuestro plan ♡</span><p class="letter-text" aria-hidden="true"></p></div><div class="letter-envelope" aria-hidden="true"><span class="envelope-fold"></span><span class="envelope-front"></span><span class="envelope-flap"></span><span class="envelope-heart">♥</span></div></div><p class="letter-status" role="status" aria-live="polite">Escribiendo nuestro plan…</p>';
   $('.navigation').hidden=true;$('.card-foot').textContent='P. D. Lati lleva el correo del corazón.';$('#content h1').focus({preventScroll:true});
   void window.PipoInvitationStore.get(confirmedResult.plan.planId).then(async saved=>{if(saved)return saved;const blob=await window.PipoInvitation.createBlob(confirmedResult.plan,$('.pipo-art'));return window.PipoInvitationStore.save(confirmedResult.plan,blob)}).then(()=>window.PipoInvitationStore.flush()).catch(()=>{});
   const text=summary(),output=$('.letter-text');react('thinking','Que no se me olvide ningún detalle.',2200);
@@ -213,7 +213,7 @@ async function showPlanningMoment(){
       await new Promise(resolve=>setTimeout(resolve,delay));
     }
     const track=panel.querySelector('.planning-track');track.setAttribute('aria-valuenow','100');track.firstElementChild.style.width='100%';
-    panel.querySelector('.planning-message').textContent='Listo. Tenemos una cita.';
+    panel.querySelector('.planning-message').textContent='Listo. Tenemos un plan.';
     await new Promise(resolve=>setTimeout(resolve,reduced?100:250));
   }finally{panel.remove();form.hidden=false;}
 }
@@ -230,8 +230,8 @@ async function changeStep(nextStep){
   }finally{form.getAnimations().forEach(a=>a.cancel());form.inert=false;form.removeAttribute('aria-busy');changingStep=false;focusQuestion()}
 }
 
-function render(){$('.card').dataset.step=String(step);if(step!==1&&step!==2)homePipo();escapeCount=0;lastEscape=0;$('#later').textContent='Otro día, ¿sí?';$('#later').style.left='';$('#later').style.top='';$('#button-game').hidden=step!==0;$('#error').textContent='';$('#stepLabel').textContent=names[step];$('#count').textContent=(step+1)+' de 6';$('#bar').style.width=((step+1)/6*100)+'%';$('#back').hidden=step===0;$('#back').textContent='Volver';$('#next').hidden=false;$('#next').textContent=['Sí, vamos','Estos son mis antojos','Así me provoca','Ese día puedo','Listo, seguimos','Confirmar nuestra cita'][step];$('.card-foot').textContent=step===0?'P. D. Sí, hice una página para preguntártelo.':step===5?'P. D. Lati quiere ir. Le hemos dicho que no.':'Puedes volver si cambias de idea.';const c=$('#content');
-if(step===0){c.innerHTML='<span class="handwritten">Tengo ganas de verte.</span><h1>¿Salimos?</h1><p>Yo pongo las ganas, tú te pones bonita.</p>';settle()}
+function render(){$('.card').dataset.step=String(step);if(step!==1&&step!==2)homePipo();escapeCount=0;lastEscape=0;$('#later').textContent='Otro día, ¿sí?';$('#later').style.left='';$('#later').style.top='';$('#button-game').hidden=step!==0;$('#error').textContent='';$('#stepLabel').textContent=names[step];$('#count').textContent=(step+1)+' de 6';$('#bar').style.width=((step+1)/6*100)+'%';$('#back').hidden=step===0;$('#back').textContent='Volver';$('#next').hidden=false;$('#next').textContent=['Sí, vamos','Estos son mis antojos','Así me provoca','Ese día puedo','Listo, seguimos','Confirmar nuestro plan'][step];$('.card-foot').textContent=step===0?'P. D. Sí, hice una página para preguntártelo.':step===5?'P. D. Lati quiere ir. Le hemos dicho que no.':'Puedes volver si cambias de idea.';const c=$('#content');
+if(step===0){c.innerHTML='<span class="handwritten">Ese café que tenemos pendiente…</span><h1>¿Salimos?</h1><p>Yo pongo las ganas, tú te pones bonita.</p>';settle()}
 if(step===1){c.innerHTML='<h1>¿Qué te provoca?</h1><p>Marca todo lo que se te antoje.<br>De eso me encargo yo después.</p><p id="cravings-count" role="status"></p><div id="food-list"></div>';renderCravings();react('thinking','Puedes pedir dulce y salado. Yo no juzgo.')}
 if(step===2){c.innerHTML='<h1>¿Qué mood te provoca?</h1><p>El lugar sigue siendo sorpresa.<br>Pero el ambiente lo imaginamos juntos.</p><p id="ambience-count" role="status"></p><div id="ambience-list"></div>';renderAmbience();react('curious','Un rincón tranquilo, musiquita… te escucho.')}
 if(step===3){c.innerHTML='<h1>¿Cuándo puedes?</h1><p>Busca un día que te venga bien.</p><div class="date-fields"><div><label for="date">Día</label><input required type="date" id="date"></div><div><label for="time">Hora de inicio</label><input required type="time" id="time" aria-describedby="time-note"></div></div><p id="time-note" class="time-note">Tú pon la hora de inicio.<br>La de despedirnos… prefiero no pensarla.</p>';$('#date').min=minDate();['date','time'].forEach(k=>{$('#'+k).value=answers[k];$('#'+k).onchange=e=>{answers[k]=e.target.value;if(!answers[k]){settle();return}const late=k==='time'&&Number(answers.time.split(':')[0])>=22;react(late?'sleepy':k==='date'?'nod':'shy',late?'A esa hora yo ya estoy en pijama.':k==='date'?'Anotado: '+dateLabel()+'.':Number(answers.time.split(':')[0])<12?'Plan mañanero. Primero desayuno.':'Esa hora me gusta. Ya falta menos.')}});react('thinking','Déjame anotar. Con esta alita cuesta.')}

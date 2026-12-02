@@ -34,7 +34,7 @@
     ctx.strokeStyle='#e5c6cd';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(78,73,924,h-146,10);ctx.stroke();
     ctx.fillStyle='#eac5b9aa';ctx.save();ctx.translate(540,59);ctx.rotate(-.06);ctx.fillRect(-100,-16,200,48);ctx.restore();
     ctx.textAlign='center';ctx.fillStyle='#a4657b';ctx.font='46px Caveat, cursive';ctx.fillText('para ti, con muchas ganas',540,149);
-    ctx.fillStyle='#713448';ctx.font='76px "Instrument Serif", Georgia, serif';ctx.fillText('Tenemos una cita.',540,240);
+    ctx.fillStyle='#713448';ctx.font='76px "Instrument Serif", Georgia, serif';ctx.fillText('Tenemos un plan.',540,240);
     if(sourceSvg){
       const clone=sourceSvg.cloneNode(true),style=root.document.createElementNS('http://www.w3.org/2000/svg','style');style.textContent='.bird-eyes{display:none}.bird-happy-eyes{display:block}.bird-hearts{opacity:.65}';clone.append(style);
       const svgText=new XMLSerializer().serializeToString(clone),url=URL.createObjectURL(new Blob([svgText],{type:'image/svg+xml'}));
@@ -47,7 +47,7 @@
     return canvas;
   }
   async function createBlob(plan,svg){const canvas=await render(plan,svg);return new Promise((resolve,reject)=>canvas.toBlob(value=>value?resolve(value):reject(Error('No se pudo guardar la imagen.')),'image/png'));}
-  async function download(plan,svg,savedBlob){const blob=savedBlob||await createBlob(plan,svg);const url=URL.createObjectURL(blob),a=root.document.createElement('a');a.href=url;a.download='nuestra-cita-'+plan.snapshot.date+'.png';root.document.body.append(a);a.click();a.remove();root.setTimeout(()=>URL.revokeObjectURL(url),60000);}
+  async function download(plan,svg,savedBlob){const blob=savedBlob||await createBlob(plan,svg);const url=URL.createObjectURL(blob),a=root.document.createElement('a');a.href=url;a.download='nuestro-plan-'+plan.snapshot.date+'.png';root.document.body.append(a);a.click();a.remove();root.setTimeout(()=>URL.revokeObjectURL(url),60000);}
   if(typeof module!=='undefined'&&module.exports)module.exports={wrapLines,sectionsFromPlan};
   if(root.document)root.PipoInvitation={render,createBlob,download};
 })(typeof window!=='undefined'?window:globalThis);

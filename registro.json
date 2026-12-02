@@ -44,10 +44,11 @@
       "mensaje": "projects/fisioapp-ae95d/messages/-365308759088481764"
     },
     "flor-005-publicacion": {
-      "estado": "pendiente_revision",
+      "estado": "aceptado_fcm",
       "detalleId": "flor-001",
       "fecha": "2026-12-02T01:28:51.186Z",
-      "run": "46787432145"
+      "run": "46787432145",
+      "mensaje": "projects/fisioapp-ae95d/messages/-5017741328131385196"
     }
   }
 }

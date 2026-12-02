@@ -8,7 +8,7 @@
       "imagen": "https://1manuelcuzco.github.io/portafolio/para-ti/gracias/portada-v2.jpg",
       "url": "https://1manuelcuzco.github.io/portafolio/para-ti/gracias/",
       "publicadoEn": "2026-11-30T00:00:00-05:00",
-      "visible": false,
+      "visible": true,
       "orden": 1,
       "notificacion": {
         "habilitada": true,

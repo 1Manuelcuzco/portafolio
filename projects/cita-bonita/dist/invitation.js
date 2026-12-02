@@ -27,7 +27,7 @@
     if(!ctx)throw Error('No se pudo preparar la imagen.');
     ctx.font='34px "DM Sans", Arial, sans-serif';
     let y=510;const blocks=sectionsFromPlan(plan).map(section=>{const lines=wrapLines(ctx,section.text,820),block={...section,lines,y};y+=48+lines.length*46+38;return block;});
-    canvas.width=1080;canvas.height=Math.ceil(y+210);
+    canvas.width=1080;canvas.height=Math.ceil(y+258);
     const h=canvas.height;ctx.fillStyle='#f5dce2';ctx.fillRect(0,0,1080,h);
     ctx.strokeStyle='#eecfd8';ctx.lineWidth=1;for(let row=25;row<h;row+=35){ctx.beginPath();ctx.moveTo(0,row);ctx.lineTo(1080,row);ctx.stroke();}
     ctx.shadowColor='#93556a22';ctx.shadowBlur=24;ctx.shadowOffsetY=9;ctx.fillStyle='#fffdf8';ctx.beginPath();ctx.roundRect(60,55,960,h-110,14);ctx.fill();ctx.shadowBlur=0;ctx.shadowOffsetY=0;
@@ -43,7 +43,7 @@
     ctx.textAlign='left';
     for(const block of blocks){ctx.fillStyle='#b0788b';ctx.font='600 23px "DM Sans", Arial, sans-serif';ctx.fillText(block.label,130,block.y);ctx.fillStyle='#664550';ctx.font='34px "DM Sans", Arial, sans-serif';block.lines.forEach((line,i)=>ctx.fillText(line,130,block.y+52+i*46));}
     ctx.strokeStyle='#e7cbd1';ctx.lineWidth=2;ctx.setLineDash([5,7]);ctx.beginPath();ctx.moveTo(130,y);ctx.lineTo(950,y);ctx.stroke();ctx.setLineDash([]);
-    ctx.textAlign='center';ctx.fillStyle='#a4657b';ctx.font='42px Caveat, cursive';ctx.fillText('Tú pon la hora de inicio.',540,y+65);ctx.fillText('La de despedirnos… prefiero no pensarla.',540,y+113);
+    ctx.textAlign='center';ctx.fillStyle='#a4657b';ctx.font='42px Caveat, cursive';ctx.fillText('Empezamos a la hora que elegiste.',540,y+65);ctx.fillText('Nos vamos cuando dejemos de decir',540,y+113);ctx.fillText('“una cosa más”.',540,y+161);
     return canvas;
   }
   async function createBlob(plan,svg){const canvas=await render(plan,svg);return new Promise((resolve,reject)=>canvas.toBlob(value=>value?resolve(value):reject(Error('No se pudo guardar la imagen.')),'image/png'));}
